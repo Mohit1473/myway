@@ -38,9 +38,9 @@ flowchart LR
     G[(Guide: places, times,<br/>prices, hotels)] --> P
     P --> D[Day-by-day plan]
     D --> F[Printable PDF]
-    D -->|Save and share| W[Cloudflare Worker]
+    D -->|Save and share| W[FastAPI on Render]
     C[Contact form] --> W
-    W --> B[(D1 database)]
+    W --> B[(Turso<br/>online SQLite)]
     W -->|copy of each message| E[Owner's email]
 ```
 
@@ -56,9 +56,9 @@ flowchart LR
   tip for very hot, wet or stormy days.
 - **A PDF worth printing.** A photo cover, a boarding-pass summary, a colour for each
   stop, and the hotels at the end. It's made in your browser, so nothing is uploaded.
-- **Free to run.** Built to fit Cloudflare's free plan, with no paid services.
-- **Checked before it goes live.** Every push runs the tests and a security scan, and
-  automatic deploys only go ahead if both pass.
+- **Free to run.** Built to fit the free plans of Render, Turso and Resend.
+- **Checked before it goes live.** Every push runs the tests and security scans, and Render
+  only updates the site if they pass.
 - **Private by default.** The plan stays in your browser unless you save it, and a saved
   trip holds no names or contact details.
 
@@ -81,6 +81,8 @@ To put it online, see [putting MyWay online](docs/deploy.md).
 
 ## Limitations
 
+- **The free server sleeps.** After 15 quiet minutes, the next visit takes about a minute to
+  load. Saved trips and messages are safe: they're in a separate online database.
 - **Prices are a guide.** Main ticket prices were checked in December 2026. Hotel, food,
   flight and car prices are estimates, and nothing is booked.
 - **Prices don't update themselves.** They live in `public/guide.js` and are refreshed by hand.
@@ -97,7 +99,7 @@ To put it online, see [putting MyWay online](docs/deploy.md).
 ## Contributing
 
 Suggestions are welcome as issues or pull requests from a fork. Every change must pass
-the automated tests and security scan before it is merged. Please report security issues
+the automated tests and security scans before it is merged. Please report security issues
 privately (see [SECURITY.md](SECURITY.md)).
 
 ## Author

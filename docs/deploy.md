@@ -1,50 +1,44 @@
 # Putting MyWay online
 
-Cloudflare's free plan runs the site, the server and the database. Do these steps once,
-in a terminal in this folder:
+Free, with three accounts: Turso (database), Resend (emails, optional) and Render (the site).
 
-1. Make a free account at https://dash.cloudflare.com/sign-up
-2. Sign in from the terminal: `npx wrangler login`
-3. Create the database: `npm run db:create`. Copy the `database_id` it prints into `wrangler.jsonc`.
-4. Create the tables: `npm run db:migrate`
-5. Set a private value for the spam counter: `npx wrangler secret put HASH_SALT`, then type
-   any long random text. If it asks to create the Worker first, say yes.
-6. Go live: `npm run deploy`. It prints the site's address.
+**Keep the keys private.** Type them only into `.env` on your PC or Render's dashboard. Never
+put them in another file, a commit or a chat.
 
-After a change, run `npm run deploy` again. If a file was added to `migrations/`, run
-`npm run db:migrate` first. Or set up automatic deploys, below, and just push.
+## 1. Database: Turso
 
-## Get visitors' messages by email
+1. Sign up at https://turso.tech and create a database called `myway`. If you can choose a
+   location, pick one near Singapore, where the site will run.
+2. Copy the database URL. It starts with `libsql://`.
+3. Create a token for the database that can read and write, with no expiry date.
 
-Every message is saved in the database (`npm run enquiries`). To also get each one in your
-inbox, free and without owning a domain:
+The tables are created automatically the first time the site runs.
 
-1. Sign up at https://resend.com with the same address as `MAIL_TO` in `wrangler.jsonc`.
-   Without a domain, Resend only delivers to the address you signed up with.
-2. Create an API key there with **Sending access** only.
-3. Run `npx wrangler secret put RESEND_API_KEY` and paste the key when it asks.
-4. Send a test from the contact form and check your inbox and spam folder.
+To try it from your PC first, copy `.env.example` to `.env`, fill in the two `TURSO_` lines
+and run `python -m server`. Remove them again to go back to the test database.
 
-To test on your computer first, put `RESEND_API_KEY=your-key` in a file called `.dev.vars`.
-Git ignores that file. Never put the key anywhere else.
+## 2. Emails: Resend (optional)
 
-## Automatic deploys
+1. Sign up at https://resend.com with the same address as `MAIL_TO` in `render.yaml`. Without
+   your own domain, Resend only delivers to the address you signed up with.
+2. Create an API key with **Sending access** only.
 
-Once the site is live, GitHub can update it after every push to `main`. The site only
-changes if the tests and the security scan pass. Set it up once:
+## 3. The site: Render
 
-1. Commit and push `wrangler.jsonc` with your real `database_id`. The id isn't a password.
-2. In the Cloudflare dashboard, open **Account API tokens** and create a token from **Edit
-   Cloudflare Workers**. Make sure it also has **D1: Edit**, and limit it to your account.
-3. In the GitHub repository, open **Settings → Secrets and variables → Actions** and add
-   two secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-4. On the **Variables** tab, add `DEPLOY` with the value `true`. Until this is set, the
-   deploy step is skipped.
+1. Push this repository to GitHub and wait for the checks to go green.
+2. In Render, choose **New → Blueprint** and connect the `myway` repository. Render reads
+   [`render.yaml`](../render.yaml).
+3. Paste the values it asks for: `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` and
+   `RESEND_API_KEY` (leave this one empty to skip emails).
+4. **Apply**. Render shows the site's address when it's ready.
 
-Never put the token in a file or a chat. To pause automatic deploys, change `DEPLOY` to
-`false`.
+Then save a trip, open its link in another browser, and send yourself a message from the
+contact page.
 
-## Before you share it
+## After that
 
-- Check the contact email in `public/index.html` and `MAIL_TO` in `wrangler.jsonc`.
+- Every push to `main` goes live by itself once the GitHub checks pass.
+- `python -m server.messages` shows your live messages if `.env` has the two `TURSO_` lines.
+- On the free plan the site sleeps after 15 quiet minutes, and the next visit takes about a
+  minute.
 - Keep the photo credits: the licences require them.

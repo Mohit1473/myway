@@ -1,6 +1,5 @@
 # Runs on every push and pull request. The tests need no network access, accounts or keys.
-# After a push to main passes both checks, the site goes live on Cloudflare. That last job
-# is skipped until the repository variable DEPLOY is set to true (see docs/deploy.md).
+# Render waits for these checks and only puts a push to main online if they all pass.
 name: CI
 
 on:
@@ -11,8 +10,23 @@ permissions:
   contents: read
 
 jobs:
-  tests:
-    name: Tests
+  server:
+    name: Server tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run the tests
+        run: python -m unittest discover -s tests
+
+  website:
+    name: Website tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -20,49 +34,22 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Run the test suite
+      - name: Run the tests
         run: npm test
-      - name: Check the server builds
-        run: npx wrangler deploy --dry-run
 
   security:
-    name: Security scan
+    name: Security scans
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-python@v7
         with:
-          node-version: "24"
-          cache: npm
-      - name: npm audit for known vulnerabilities in dependencies
-        run: npm audit
-
-  deploy:
-    name: Go live
-    needs: [tests, security]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    # One deploy at a time, and never stop one halfway.
-    concurrency:
-      group: deploy
-      cancel-in-progress: false
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Update the database tables
-        run: npm run db:migrate
-      - name: Put the site online
-        run: npm run deploy
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies and scanners
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Bandit static analysis
+        run: bandit -r server -q
+      - name: pip-audit for known vulnerabilities in dependencies
+        run: pip-audit -r requirements.txt

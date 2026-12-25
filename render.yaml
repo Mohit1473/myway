@@ -1,0 +1,24 @@
+# Render Blueprint: puts MyWay online from this repository as one free web service.
+# Every push to main goes live only after the GitHub checks pass. Secret values are typed
+# into Render's dashboard when the Blueprint is created (sync: false), never stored here.
+services:
+  - type: web
+    name: myway
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m server
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_TO
+        value: ajz804914@gmail.com
+      - key: HASH_SALT
+        generateValue: true
