@@ -32,7 +32,7 @@ let big=62;font('Lora','bold',big,WHITE);while(doc.getTextWidth(trip.title[1])>R
 const py=158,pb=44,cut=142;fill(SAND);doc.roundedRect(L,py,R-L,pb,3,3,'F');fill(PINK);doc.roundedRect(cut,py,R-cut,pb,3,3,'F');doc.rect(cut,py,5,pb,'F');
 fill(WHITE);doc.circle(cut,py,3,'F');doc.circle(cut,py+pb,3,'F');doc.setDrawColor(...WHITE);doc.setLineWidth(.5);doc.setLineDashPattern([1.400,1.400],0);doc.line(cut,py+5,cut,py+pb-5);doc.setLineDashPattern([],0);
 trip.pass.forEach((v,i)=>{const x=L+8+i%3*40,at=py+13+Math.floor(i/3)*18;font('Rob','normal',9,GREY);text(v[0],x,at);font('Mont','bold',12.500);text(v[1],x,at+6)});
-font('Rob','normal',9.500,WHITE);text('Whole trip, per person',cut+8,py+14);font('Mont','bold',25,WHITE);text(trip.total,cut+8,py+26);font('Rob','normal',9.500,WHITE);text('travel home included',cut+8,py+33);
+font('Rob','normal',9.500,WHITE);text('About, per person',cut+8,py+14);font('Mont','bold',25,WHITE);text(trip.total,cut+8,py+26);font('Rob','normal',9.500,WHITE);text('travel home included',cut+8,py+33);
 // map and contents
 const top=212,k=.082,mx=L-2,P=([a,b])=>[mx+a*k,top+b*k];fill([236,228,221]);doc.setDrawColor(...WHITE);doc.setLineWidth(.1);for(const ring of trip.map.land)poly(ring.map(P));
 doc.setDrawColor(...PINK);doc.setLineWidth(.5);doc.setLineDashPattern([1.200,1.200],0);trip.map.route.map(P).forEach((q,i,a)=>i&&doc.line(...a[i-1],...q));doc.setLineDashPattern([],0);
@@ -40,14 +40,13 @@ trip.map.pins.forEach((p,i)=>{const q=P(p);fill(WHITE);doc.circle(...q,3,'F');fi
 const cx=92;font('Lora','bold',16);text(one?'Must-see on this trip':'Your stops',cx,top+4);y=top+9;
 if(one){const list=first.must.slice(0,9);for(const m of list){y+=6.300;star(cx+1.700,y-1.200,1.900,PINK);font('Rob','bold',10.500);text(m,cx+7,y)}}
 else trip.stages.forEach((s,i)=>{y+=8;fill(ACCENT[s.id]);doc.circle(cx+2.500,y-1.300,2.800,'F');font('Mont','bold',8,WHITE);text(String(i+1),cx+2.500,y-.3,{align:'center'});font('Rob','bold',11);text(s.name,cx+8,y);font('Rob','normal',9.500,GREY);text(s.when,cx+45,y);font('Mont','bold',10.500);right(s.total,R,y);rule(y+2.700,cx)});
-font('Rob','normal',8.500,GREY);doc.text(wrap('Main ticket prices were checked in December 2026. Hotel, food and travel prices are estimates, in Australian dollars. Confirm before you book. Check opening hours, road conditions and weather warnings, and book ahead. In an emergency in Australia, call 000.',R-L),L,285);
 
 // ---- one section per stop ----
 for(const[i,s]of trip.stages.entries()){const A=ACCENT[s.id],soft=A.map(v=>Math.round(v+(255-v)*.9)),bh=70;
 const newPage=()=>{doc.addPage();fill(A);doc.rect(0,0,W,4,'F');font('Mont','bold',9,A);text(s.name,L,13);y=24},room=n=>{if(y+n>BOTTOM)newPage()};
 doc.addPage();fill(A);doc.rect(0,0,W,bh,'F');const im=await tryPhoto(s.img,W/bh,s.focus,.25);if(im)doc.addImage(im,'JPEG',0,0,W,bh);
 font('Mont','bold',10,WHITE);text(one?s.when:`Stop ${i+1} of ${trip.stages.length}, ${s.when}`,L,46);font('Lora','bold',36,WHITE);text(s.name,L-.3,61);font('Mont','bold',21,WHITE);right(s.total,R,57);font('Rob','normal',9,WHITE);right('about, per person',R,62.500);
-y=80;font('Rob','normal',10.500,INK);const why=wrap(s.why,R-L);doc.text(why,L,y);y+=why.length*4.800+3;
+y=78;
 // cost bar
 const sum=s.split.reduce((a,v)=>a+v.n,0)||1,tone=[1,.72,.48,.28].map(t=>A.map(v=>Math.round(255-(255-v)*t)));let x=L;s.split.forEach((v,j)=>{const w=(R-L)*v.n/sum;fill(tone[j]);doc.rect(x,y,w,4,'F');x+=w});y+=9.500;
 s.split.forEach((v,j)=>{const q=L+j*45;fill(tone[j]);doc.circle(q+1.500,y-1.200,1.500,'F');font('Rob','normal',9.500,GREY);text(v.name,q+5,y);const w=doc.getTextWidth(v.name);font('Mont','bold',9.500);text(v.text,q+7+w,y)});y+=9;
@@ -73,7 +72,7 @@ for(const v of s.eat){font('Rob','bold',10);text(v.name,L,e);link(v.name,L,e,v.u
 font('Rob','normal',10);const tip=wrap(s.tip,R-L-42),th=tip.length*4.700+7;room(th);fill(A);doc.roundedRect(L,y,R-L,th,2.500,2.500,'F');font('Mont','bold',10,WHITE);text('Good to know',L+6,y+6.500);font('Rob','normal',10,WHITE);doc.text(tip,L+38,y+6.500);
 }
 
-const n=doc.getNumberOfPages();for(let p=2;p<=n;p++){doc.setPage(p);font('Rob','normal',8.500,GREY);text('MyWay. Your Australia, your way.',L,289);font('Mont','bold',8.500,GREY);right(`${p} / ${n}`,R,289)}
-// one small credit on the last page: the photo licences require the photographer's name
-doc.setPage(n);font('Rob','normal',6.500,GREY);const by=wrap('Photos, edited: '+trip.stages.map(s=>s.photo).join('; '),R-L);doc.text(by,L,285-(by.length-1)*2.700);
+const n=doc.getNumberOfPages();for(let p=2;p<=n;p++){doc.setPage(p);font('Mont','bold',8.500,GREY);right(`${p} / ${n}`,R,289)}
+// the photo licences ask for a credit; a link to the page that lists them all is enough
+const credits='myway-z5kt.onrender.com/#credits';doc.setPage(n);font('Rob','normal',6.500,GREY);text('Photo credits: '+credits,L,289);link('Photo credits: '+credits,L,289,'https://'+credits);
 doc.setProperties({title:trip.title.join(' '),creator:'MyWay'});return doc}
