@@ -73,7 +73,8 @@ To put it online, see [putting MyWay online](docs/deploy.md).
 - **Prices are a guide.** Main ticket prices were checked in December 2026. Hotel, food,
   flight and car prices are estimates, and nothing is booked.
 - **Prices don't update themselves.** They live in `public/guide.js` and are refreshed by hand.
-- **Day-trip stop times are suggestions,** not a tour operator's timetable.
+- **Day-trip stop times are suggestions.** Stops that depend on a train, ferry, tour or
+  opening hours were checked in December 2026; confirm them before you go.
 - **Distances are straight lines,** so real drives are longer.
 - **Weather reaches 16 days ahead** and is for the main town of each stop, not every
   day-trip location.

@@ -36,3 +36,10 @@ test('every full-day trip is broken into stops, in time order', () => {
 			assert.ok(t < plan.start + a[2], a[0]);
 		}
 });
+test('date rules on activities are well formed', () => {
+	const iso = /^\d{4}-\d{2}-\d{2}$/;
+	for (const a of acts) {
+		if (a[6]?.fee) assert.ok(iso.test(a[6].fee[0]) && a[6].fee[1] > 0, a[0]);
+		for (const [from, to] of a[6]?.shut ?? []) assert.ok(iso.test(from) && iso.test(to) && from <= to, a[0]);
+	}
+});
