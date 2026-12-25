@@ -13,15 +13,21 @@ you're happy with it, download it as a printable PDF.
 
 ## How it works
 
-1. **Tell it about your trip.** Who's going, when, for how long (3 to 28 days), your
-   budget, how you like to travel and what you enjoy.
-2. **Get a route.** MyWay picks from twelve places across Australia by season, interests,
-   distance and budget. You can add, remove or reorder them, or plan just one city.
-3. **Read it day by day.** Each day has dates, times, places and prices. Full-day trips,
-   such as Phillip Island, are broken into timed stops.
-4. **Choose hotels.** 3, 4 and 5-star options are listed at the end of each stop with a
-   rough price a night. Pick one and the total updates.
-5. **Take it with you.** Download the PDF, or save the trip and share its link.
+The planner is seven short pages, one question at a time, with the price per person always
+in view:
+
+1. **Trip.** Who's going, where from, when and for how long (3 to 28 days).
+2. **Style.** Pace, comfort level and budget.
+3. **Interests.** Beaches, wildlife, hiking, food, culture or snow.
+4. **Route.** MyWay picks from twelve places across Australia by season, interests,
+   distance and budget, and shows them on a map.
+5. **Days.** Dates, times, places and prices for each stop. Full-day trips, such as Phillip
+   Island, are broken into timed stops. Swap or remove a stop here.
+6. **Hotels.** 3, 4 and 5-star options with a rough price a night. Pick one and the total
+   updates.
+7. **Finish.** Download the PDF, or save the trip and share its link.
+
+![Step 2 of 7: pace, where you stay and budget, with a progress bar above and Back and Continue below](docs/screenshots/web-steps.png)
 
 ![A five-day Melbourne trip: the total per person, the price of each stop, and a map of Australia with Melbourne marked](docs/screenshots/web-plan.png)
 
@@ -60,6 +66,10 @@ flowchart LR
 One day of the Melbourne plan, with the Phillip Island trip broken into timed stops:
 
 ![The Phillip Island day, opened to show each stop with its time, and the price of the day](docs/screenshots/web-day.png)
+
+Hotels have their own page:
+
+![Hotels in Melbourne by star rating, each with a price a night and a Choose button](docs/screenshots/web-hotels.png)
 
 The same trip as a PDF:
 

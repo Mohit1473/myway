@@ -35,6 +35,13 @@ Needs [Node.js](https://nodejs.org) 22.19 or newer.
 
 There is no framework and no build step: the files in `public/` are served as they are.
 
+## Pages
+
+The site is one HTML file that shows one page at a time. The address says which: `#home`,
+`#plan-1` to `#plan-7`, `#explore`, `#tours`, `#about`, `#credits` and `#contact`. On the days
+and hotels pages a last number picks the stop, so `#plan-5-2` is day by day for the second
+stop. The code is at the end of `public/app.js`, under "pages".
+
 ## How a trip is planned
 
 1. **Choosing places.** Each place scores points for matching interests, good months and
