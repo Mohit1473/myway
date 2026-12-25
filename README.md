@@ -31,10 +31,6 @@ in view:
    updates.
 7. **Finish.** Download the PDF, or save the trip and share its link.
 
-![Step 2 of 7: pace, where you stay and budget, with a progress bar above and Back and Continue below](docs/screenshots/web-steps.png)
-
-![A five-day Melbourne trip: the total per person, the price of each stop, and a map of Australia with Melbourne marked](docs/screenshots/web-plan.png)
-
 ```mermaid
 flowchart LR
     V[Your answers] --> P[Planner<br/>in the browser]
@@ -67,20 +63,9 @@ flowchart LR
 
 ## See it in action
 
-One day of the Melbourne plan, with the Phillip Island trip broken into timed stops:
-
-![The Phillip Island day, opened to show each stop with its time, and the price of the day](docs/screenshots/web-day.png)
-
-Hotels have their own page:
-
-![Hotels in Melbourne by star rating, each with a price a night and a Choose button](docs/screenshots/web-hotels.png)
-
-The same trip as a PDF:
+A five-day Melbourne trip as a printable PDF:
 
 ![The Melbourne PDF: a photo cover with a boarding-pass summary, then the day-by-day pages and hotels](docs/screenshots/pdf-melbourne.png)
-
-To run it yourself, every command is in the [technical reference](docs/technical.md).
-To put it online, see [putting MyWay online](docs/deploy.md).
 
 ## Limitations
 
@@ -104,10 +89,6 @@ To put it online, see [putting MyWay online](docs/deploy.md).
 Suggestions are welcome as issues or pull requests from a fork. Every change must pass
 the automated tests and security scans before it is merged. Please report security issues
 privately (see [SECURITY.md](SECURITY.md)).
-
-## Author
-
-Designed and built by [Mohit Shivashankar](https://github.com/Mohit1473).
 
 ## Credits
 
