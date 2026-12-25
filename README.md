@@ -44,6 +44,8 @@ flowchart LR
   popular restaurants per stop.
 - **Knows the season.** It favours places in their good months, and leaves out
   activities that don't run in the month you travel.
+- **Weather for each day.** Trips within the next 16 days show a daily forecast, with a
+  tip for very hot, wet or stormy days.
 - **A PDF worth printing.** A photo cover, a boarding-pass summary, a colour for each
   stop, and the hotels at the end. It's made in your browser, so nothing is uploaded.
 - **Free to run.** Built to fit Cloudflare's free plan, with no paid services.
@@ -72,6 +74,8 @@ To put it online, see [putting MyWay online](docs/deploy.md).
 - **Prices don't update themselves.** They live in `public/guide.js` and are refreshed by hand.
 - **Day-trip stop times are suggestions,** not a tour operator's timetable.
 - **Distances are straight lines,** so real drives are longer.
+- **Weather reaches 16 days ahead** and is for the main town of each stop, not every
+  day-trip location.
 - **Twelve places,** not all of Australia.
 - **Saved trips last a year,** then they're deleted.
 - **No email alerts.** Contact messages are stored in the database and read from the terminal.
@@ -89,6 +93,9 @@ Photos are from Wikimedia Commons, credited on the site and in the PDF under the
 licences. Fonts: Lora, Montserrat and Roboto (SIL Open Font License). PDFs:
 [jsPDF](https://github.com/parallax/jsPDF) (MIT). Design inspired by
 [tourism-website](https://github.com/PritamSarbajna/tourism-website) by Pritam Sarbajna (MIT).
+
+Weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), whose free service is for
+non-commercial use.
 
 The code is under the [Apache 2.0 licence](LICENSE). MyWay is a personal project, not
 affiliated with any tourism body, tour operator or hotel, or with Canberra's MyWay+

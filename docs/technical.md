@@ -25,11 +25,12 @@ Needs [Node.js](https://nodejs.org) 22.19 or newer.
 | `public/style.css` | The styles, for dark and light mode |
 | `public/app.js` | The trip planner and everything you can click |
 | `public/guide.js` | Places, activities, prices, hotels and day trips. Edit this to update prices |
+| `public/weather.js` | Gets and words the daily forecast |
 | `public/pdf.js`, `public/pdf-fonts.js` | Make the PDF in the visitor's browser |
 | `src/index.js` | The server: saves messages and trips |
 | `src/validate.js` | Checks everything visitors send |
 | `migrations/` | Database tables |
-| `test/` | Tests for the guide's data and the server's checks |
+| `test/` | Tests for the guide's data, the weather and the server's checks |
 
 There is no framework and no build step: the files in `public/` are served as they are.
 
@@ -43,6 +44,15 @@ There is no framework and no build step: the files in `public/` are served as th
    full-day trips in a row are avoided when another must-see fits.
 3. **Pricing.** Stay, food, activities and transport are added up for each stop and
    rounded to the nearest $50.
+
+## Weather
+
+When a trip starts within 16 days, the visitor's browser asks Open-Meteo for all twelve
+places in one request, once a visit. No key is needed. The request holds the places'
+coordinates, never the visitor's plan or location, though Open-Meteo sees the visitor's IP
+address as any website does. If it fails, the plan still works and the page says so.
+The free service is for non-commercial use, so a version with ads or bookings would need
+their paid plan.
 
 ## The server
 

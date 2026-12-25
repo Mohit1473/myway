@@ -19,4 +19,4 @@ Include what you found, how to reproduce it, and the possible impact.
 ## Scope
 
 In scope: this repository's code, the website and its API. Out of scope: Cloudflare,
-Google Fonts and jsDelivr.
+Google Fonts, jsDelivr and Open-Meteo.
