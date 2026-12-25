@@ -9,6 +9,9 @@ places to visit, what to do each morning, afternoon and evening, where to stay, 
 roughly what each stop costs. Change any answer and the plan redraws straight away. When
 you're happy with it, download it as a printable PDF.
 
+**Live demo:** [myway-z5kt.onrender.com](https://myway-z5kt.onrender.com) (free hosting: the
+first visit after a quiet spell takes about a minute while the server wakes up)
+
 ![The MyWay home page: the Twelve Apostles at dusk behind the words One lap at a time, with a Plan my trip button](docs/screenshots/web-home.png)
 
 ## How it works
