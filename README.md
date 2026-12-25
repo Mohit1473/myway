@@ -90,16 +90,3 @@ Suggestions are welcome as issues or pull requests from a fork. Every change mus
 the automated tests and security scans before it is merged. Please report security issues
 privately (see [SECURITY.md](SECURITY.md)).
 
-## Credits
-
-Photos are from Wikimedia Commons, credited on the site and in the PDF under their own
-licences. Fonts: Lora, Montserrat and Roboto (SIL Open Font License). PDFs:
-[jsPDF](https://github.com/parallax/jsPDF) (MIT). Layout inspired by
-[tourism-website](https://github.com/PritamSarbajna/tourism-website) (MIT).
-
-Weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), whose free service is for
-non-commercial use.
-
-The code is under the [Apache 2.0 licence](LICENSE). MyWay is a personal project, not
-affiliated with any tourism body, tour operator or hotel, or with Canberra's MyWay+
-transport service.
