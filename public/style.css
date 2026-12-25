@@ -51,7 +51,6 @@ dialog .b{padding:24px clamp(18px,4vw,34px) 28px;display:grid;gap:14px}dialog h2
 #cts{display:grid;gap:12px;margin:26px 0 12px}#cts a{display:grid;gap:2px;background:var(--pink);color:#fff;text-decoration:none;border-radius:12px;padding:13px 18px;border:2px solid var(--pink)}#cts a:hover{background:none;color:var(--on)}#cts b{font-size:14px}
 #up{position:fixed;right:16px;bottom:16px;z-index:4;width:48px;padding:0;background:var(--pink);border-color:var(--pink);color:#26122b;font-size:20px}#up[hidden]{display:none}
 #contact .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:30px 70px}#ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#ask label{font-weight:600}#ask .w{grid-column:1/-1}#res{white-space:pre-line}#ask .go{justify-self:start}
-footer{background:var(--bg);color:#fff;padding:22px 84px 22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}footer a{color:#fff}
 @media(max-width:760px){#contact .g,#ask{grid-template-columns:minmax(0,1fr)}}
 /* Look: black ground, pink accents, serif titles with a short rule, pill buttons */
 h2,h3{letter-spacing:.01em}h2{font-size:clamp(30px,4.200vw,50px)}h3{font-weight:600;font-size:21px}
@@ -83,7 +82,7 @@ nav a{border:2px solid transparent;border-radius:99px;font-size:15px}nav>a{borde
 #about{padding-bottom:clamp(70px,9vw,120px)}#about .x{background:#000000c2;margin:auto;text-align:center;max-width:760px}#about .x p{margin-inline:auto}#cf button{border-radius:10px}
 #cr a{background:#fff;color:#222;border-radius:6px}#cr a:hover{background:var(--pink);color:#fff}#cr i{background:#222;font-family:Montserrat,sans-serif}
 #ask{background:light-dark(#efefef,#1b1b1b);border-radius:10px;padding:clamp(18px,3vw,32px)}#cts a{border-radius:99px;padding:14px 26px}#cts b{font-family:Montserrat,sans-serif}
-#up{color:#fff}footer{background:#1b1b1b}dialog{border-radius:10px;background:light-dark(#fff,#141414)}
+#up{color:#fff}dialog{border-radius:10px;background:light-dark(#fff,#141414)}
 @media(max-width:940px){#lk{background:#000e}}@media(max-width:600px){.hero h1{letter-spacing:.05em}nav>a{letter-spacing:.12em;font-size:16px}}
 .wx:empty{display:none}.wx{display:block;margin-top:4px;color:inherit}#wxn:empty{display:none}#wxn{margin-block:6px}
 #cr{grid-template-columns:minmax(0,320px);justify-content:center}#credits .note a{color:inherit}
@@ -98,7 +97,7 @@ nav a{border:2px solid transparent;border-radius:99px;font-size:15px}nav>a{borde
 #pg{list-style:none;display:flex;gap:6px;margin:0 auto 34px;padding:0;width:100%;max-width:900px}#pg li{flex:1}#pg button{width:100%;border:0;border-top:4px solid var(--line);border-radius:0;padding:10px 0;min-height:48px;gap:8px;font-size:14px;color:var(--soft)}#pg button:hover{color:var(--on)}#pg .done,#pg [aria-current]{border-color:var(--pink)}#pg [aria-current]{color:var(--ink)}#pg b{color:var(--on)}
 @media(max-width:640px){#pg button{font-size:0;gap:0}#pg b{font-size:15px}}
 #go{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding:14px 0;background:var(--bg);border-top:1px solid var(--line)}#tot{margin:0 0 0 auto;color:var(--soft);font-size:15px}#tot b{color:var(--ink);font-size:18px}
-[data-page=plan] footer{display:none}#msg:not(:empty){text-align:center;margin:18px auto 0}
+#msg:not(:empty){text-align:center;margin:18px auto 0}
 #tabs:not(:empty){display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 6px}#tabs button{padding:9px 18px}#tabs [aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
 .stop{border-top:0}.sp img{height:clamp(150px,17vw,200px)}.stop .bs{margin-top:18px}.step{padding-bottom:30px}[data-view=days] .two .eat,[data-view=stay] :is(.two>div:first-child,.split,.stop .y,.stop .ev,.stop>.bs,.stop .sp){display:none}.two .eat{margin-top:12px}@media(min-width:760px){.hot{grid-template-columns:repeat(3,minmax(0,1fr))}.hot>div:last-child{grid-column:auto}}#out{align-items:center}#mp{position:static}
 .end{justify-content:center}.step[data-s="7"]{text-align:center}.step[data-s="7"] .note{margin:26px auto 22px}
