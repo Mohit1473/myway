@@ -104,3 +104,4 @@ nav a{border:2px solid transparent;border-radius:99px;font-size:15px}nav>a{borde
 #home{height:auto;min-height:min(760px,88svh)}#events{padding-top:56px}
 @media(max-width:520px){#go{gap:8px}#go button{padding:11px 16px}#tot{font-size:13px;text-align:right}#tot b{display:block}}
 [data-view=stay] #wxc{display:none}#wxc{font-size:12px;text-align:right}
+#way{font:600 15px/1.5 Montserrat,sans-serif;color:var(--on);margin-bottom:10px;max-width:none}#toh{max-width:none}
