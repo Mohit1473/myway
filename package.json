@@ -1,0 +1,18 @@
+{
+	"name": "myway",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"description": "MyWay, an Australian trip planner",
+	"scripts": {
+		"dev": "wrangler d1 migrations apply myway --local && wrangler dev",
+		"test": "node --test",
+		"db:create": "wrangler d1 create myway",
+		"db:migrate": "wrangler d1 migrations apply myway --remote",
+		"deploy": "wrangler deploy",
+		"enquiries": "wrangler d1 execute myway --remote --command \"SELECT created_at, name, email, country, topic, message FROM enquiries ORDER BY id DESC LIMIT 20\"",
+		"enquiries:local": "wrangler d1 execute myway --local --command \"SELECT created_at, name, email, country, topic, message FROM enquiries ORDER BY id DESC LIMIT 20\""
+	},
+	"devDependencies": { "wrangler": "^4.177.0" },
+	"engines": { "node": ">=22.19.0" }
+}

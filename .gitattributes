@@ -1,0 +1,6 @@
+# Keep line endings consistent (LF) on every computer and on the server.
+* text=auto eol=lf
+# Binary files: never touch.
+*.jpg binary
+*.png binary
+*.pdf binary

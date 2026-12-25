@@ -1,0 +1,68 @@
+# Runs on every push and pull request. The tests need no network access, accounts or keys.
+# After a push to main passes both checks, the site goes live on Cloudflare. That last job
+# is skipped until the repository variable DEPLOY is set to true (see docs/deploy.md).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run the test suite
+        run: npm test
+      - name: Check the server builds
+        run: npx wrangler deploy --dry-run
+
+  security:
+    name: Security scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - name: npm audit for known vulnerabilities in dependencies
+        run: npm audit
+
+  deploy:
+    name: Go live
+    needs: [tests, security]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # One deploy at a time, and never stop one halfway.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Update the database tables
+        run: npm run db:migrate
+      - name: Put the site online
+        run: npm run deploy
