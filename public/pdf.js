@@ -74,5 +74,5 @@ font('Rob','normal',10);const tip=wrap(s.tip,R-L-42),th=tip.length*4.700+7;room(
 // photo credit, required by the photo licences
 font('Rob','normal',7.500,GREY);text('Photo of '+s.photo,L,284.500)}
 
-const n=doc.getNumberOfPages();for(let p=2;p<=n;p++){doc.setPage(p);font('Rob','normal',8.500,GREY);text('MyWay, a demonstration website. Estimates only.',L,289);font('Mont','bold',8.500,GREY);right(`${p} / ${n}`,R,289)}
+const n=doc.getNumberOfPages();for(let p=2;p<=n;p++){doc.setPage(p);font('Rob','normal',8.500,GREY);text('MyWay. Your Australia, your way.',L,289);font('Mont','bold',8.500,GREY);right(`${p} / ${n}`,R,289)}
 doc.setProperties({title:trip.title.join(' '),creator:'MyWay'});return doc}

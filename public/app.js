@@ -100,7 +100,7 @@ if(away>=WX_DAYS){n.textContent=`Come back from ${nice(plus(from,1-WX_DAYS))} fo
 n.textContent='Getting the weather forecast.';
 try{const w=await getWeather(P);if(T!==drawn)return;
 A('.wx').forEach(e=>{const v=w[e.dataset.at]?.[e.dataset.on];e.textContent=v?`${v.text}${v.tip?'. '+v.tip:''}`:''});
-n.innerHTML=`Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, up to ${WX_DAYS} days ahead. Check again before you leave.`}
+n.innerHTML=`Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>`}
 catch{if(T===drawn)n.textContent='The weather forecast is not available right now.'}};
 $('f').onsubmit=e=>e.preventDefault();
 $('f').oninput=()=>{const t0=S.tier;S={...S,from:$('from').value,start:$('start').value||S.start,first:null,tier:document.querySelector('[name=tier]:checked').value,days:+$('days').value,bud:+$('bud').value,nocar:false,who:document.querySelector('[name=who]:checked').value,pace:document.querySelector('[name=pace]:checked').value,like:A('[name=like]:checked').map(e=>e.value),stops:null};if(S.tier!==t0)S.hotel={};S.mon=day(S.start).getMonth()+1;swapped=[];draw()};
