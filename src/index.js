@@ -1,4 +1,5 @@
 // MyWay server. Static files come from public/ and never reach this code; only /api/* does.
+import { notify } from './email.js';
 import { Bad, enquiry, trip } from './validate.js';
 
 const LIMITS = { enquiries: 5, trips: 30 }; // per visitor per day
@@ -34,12 +35,13 @@ const newId = () => {
 	return id;
 };
 
-async function addEnquiry(request, env) {
+async function addEnquiry(request, env, ctx) {
 	const input = await readJson(request);
 	if (input?.website) return json({ ok: true }, 201); // hidden box: only bots fill it in
 	const e = enquiry(input);
 	if (!(await underLimit(request, env, 'enquiries'))) return json({ error: 'You have sent a few messages today. Please try again tomorrow.' }, 429);
 	await env.DB.prepare('INSERT INTO enquiries (name, email, country, topic, message) VALUES (?, ?, ?, ?, ?)').bind(e.name, e.email, e.country, e.topic, e.message).run();
+	ctx.waitUntil(notify(env, e)); // after the reply, so the visitor never waits for it
 	return json({ ok: true }, 201);
 }
 
@@ -57,12 +59,12 @@ async function getTrip(id, env) {
 }
 
 export default {
-	async fetch(request, env) {
+	async fetch(request, env, ctx) {
 		const { pathname, origin } = new URL(request.url);
 		const from = request.headers.get('origin');
 		try {
 			if (request.method === 'POST' && from && from !== origin) return json({ error: 'Not allowed.' }, 403);
-			if (pathname === '/api/enquiries' && request.method === 'POST') return await addEnquiry(request, env);
+			if (pathname === '/api/enquiries' && request.method === 'POST') return await addEnquiry(request, env, ctx);
 			if (pathname === '/api/trips' && request.method === 'POST') return await addTrip(request, env);
 			const found = pathname.match(/^\/api\/trips\/([a-z0-9]{1,40})$/);
 			if (found && request.method === 'GET') return await getTrip(found[1], env);

@@ -14,6 +14,20 @@ in a terminal in this folder:
 After a change, run `npm run deploy` again. If a file was added to `migrations/`, run
 `npm run db:migrate` first. Or set up automatic deploys, below, and just push.
 
+## Get visitors' messages by email
+
+Every message is saved in the database (`npm run enquiries`). To also get each one in your
+inbox, free and without owning a domain:
+
+1. Sign up at https://resend.com with the same address as `MAIL_TO` in `wrangler.jsonc`.
+   Without a domain, Resend only delivers to the address you signed up with.
+2. Create an API key there with **Sending access** only.
+3. Run `npx wrangler secret put RESEND_API_KEY` and paste the key when it asks.
+4. Send a test from the contact form and check your inbox and spam folder.
+
+To test on your computer first, put `RESEND_API_KEY=your-key` in a file called `.dev.vars`.
+Git ignores that file. Never put the key anywhere else.
+
 ## Automatic deploys
 
 Once the site is live, GitHub can update it after every push to `main`. The site only
@@ -32,5 +46,5 @@ Never put the token in a file or a chat. To pause automatic deploys, change `DEP
 
 ## Before you share it
 
-- Replace the sample email and phone number in `public/index.html`.
+- Check the contact email in `public/index.html` and `MAIL_TO` in `wrangler.jsonc`.
 - Keep the photo credits: the licences require them.

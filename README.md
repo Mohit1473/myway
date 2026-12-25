@@ -34,6 +34,7 @@ flowchart LR
     D -->|Save and share| W[Cloudflare Worker]
     C[Contact form] --> W
     W --> B[(D1 database)]
+    W -->|copy of each message| E[Owner's email]
 ```
 
 ## What makes it different
@@ -78,8 +79,8 @@ To put it online, see [putting MyWay online](docs/deploy.md).
   day-trip location.
 - **Twelve places,** not all of Australia.
 - **Saved trips last a year,** then they're deleted.
-- **No email alerts.** Contact messages are stored in the database and read from the terminal.
-- **The contact email and phone number on the page are samples.**
+- **Email copies depend on Resend's free plan,** up to 100 a day. Every message is also
+  saved in the database, so none are lost if an email fails.
 
 ## Contributing
 

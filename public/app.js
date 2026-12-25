@@ -141,7 +141,7 @@ $('tl').onclick=e=>{const n=e.target.dataset.n;if(n==null)return;S={...S,nocar:f
 const API=document.querySelector('meta[name=myway-api]')?.content;
 const post=async(p,d)=>{const r=await fetch(API+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');return j};
 const why2=e=>e instanceof TypeError?'You seem to be offline. Nothing was sent. Try again in a moment.':e.message;
-if(API){$('save').hidden=false;$('pv').hidden=false;$('ask-go').textContent='Send message'}
+if(API){$('save').hidden=false;$('keep').hidden=false;$('ask-go').textContent='Send message'}
 $('ask').onsubmit=async e=>{e.preventDefault();if(!API)return $('res').textContent=`This is a demo, so nothing was sent. Your message would read:\n\n${$('ab').value}, from ${$('nm').value} in ${$('ct').value} (${$('ml').value})\n\n${$('ms').value}`;
 const b=$('ask-go');b.disabled=true;$('res').textContent='Sending';try{await post('/enquiries',{name:$('nm').value,email:$('ml').value,country:$('ct').value,topic:$('ab').value,message:$('ms').value,website:$('wb').value});$('res').textContent=`Thanks, ${$('nm').value}. Your message was sent.`;$('ms').value=''}catch(x){$('res').textContent=why2(x)}b.disabled=false};
 // save a trip: only the plan's settings are stored, never names or contact details

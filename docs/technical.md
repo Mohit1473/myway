@@ -28,9 +28,10 @@ Needs [Node.js](https://nodejs.org) 22.19 or newer.
 | `public/weather.js` | Gets and words the daily forecast |
 | `public/pdf.js`, `public/pdf-fonts.js` | Make the PDF in the visitor's browser |
 | `src/index.js` | The server: saves messages and trips |
+| `src/email.js` | Emails you a copy of each contact message |
 | `src/validate.js` | Checks everything visitors send |
 | `migrations/` | Database tables |
-| `test/` | Tests for the guide's data, the weather and the server's checks |
+| `test/` | Tests for the guide's data, the weather, the emails and the server's checks |
 
 There is no framework and no build step: the files in `public/` are served as they are.
 
