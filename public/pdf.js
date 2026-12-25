@@ -71,8 +71,9 @@ font('Lora','bold',14);text(s.eat.length?'Popular places to eat':'Food',L,y+2);t
 for(const v of s.eat){font('Rob','bold',10);text(v.name,L,e);link(v.name,L,e,v.url);font('Mont','bold',9);right(v.price,L+half,e);font('Rob','normal',9,GREY);text(v.what,L,e+4.300);e+=10.500}font('Rob','normal',9,GREY);doc.text(food,L,e);font('Rob','normal',9.500);doc.text(more,L+94,y+9);y+=bh2+6;
 // tip
 font('Rob','normal',10);const tip=wrap(s.tip,R-L-42),th=tip.length*4.700+7;room(th);fill(A);doc.roundedRect(L,y,R-L,th,2.500,2.500,'F');font('Mont','bold',10,WHITE);text('Good to know',L+6,y+6.500);font('Rob','normal',10,WHITE);doc.text(tip,L+38,y+6.500);
-// photo credit, required by the photo licences
-font('Rob','normal',7.500,GREY);text('Photo of '+s.photo,L,284.500)}
+}
 
 const n=doc.getNumberOfPages();for(let p=2;p<=n;p++){doc.setPage(p);font('Rob','normal',8.500,GREY);text('MyWay. Your Australia, your way.',L,289);font('Mont','bold',8.500,GREY);right(`${p} / ${n}`,R,289)}
+// one small credit on the last page: the photo licences require the photographer's name
+doc.setPage(n);font('Rob','normal',6.500,GREY);const by=wrap('Photos, edited: '+trip.stages.map(s=>s.photo).join('; '),R-L);doc.text(by,L,285-(by.length-1)*2.700);
 doc.setProperties({title:trip.title.join(' '),creator:'MyWay'});return doc}
