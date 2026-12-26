@@ -106,3 +106,4 @@ nav a{border:2px solid transparent;border-radius:99px;font-size:15px}nav>a{borde
 [data-view=stay] #wxc{display:none}#wxc{font-size:12px;text-align:right}
 #way{font:600 15px/1.5 Montserrat,sans-serif;color:var(--on);margin-bottom:10px;max-width:none}#toh{max-width:none}
 #cts p{display:grid;gap:2px;padding:4px 28px}#res:not(:empty){max-width:none;padding:14px 18px;border:2px solid var(--pink);border-radius:10px;font-weight:500}
+#sth:empty{display:none}#sth{margin-top:8px;color:var(--on)}

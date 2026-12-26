@@ -3,7 +3,7 @@
 // eat: one or two popular restaurants per stop as [name, what it is, rough price, months open]
 // acts: [name, start hour, hours, price, slot, interest, options]
 //   slot: m morning, q quick stop after lunch, a afternoon, f full day, e evening
-//   options: mo months it runs, no weekdays to avoid (0 = Sunday), L lunch included, D dinner included, min days in the stop before it is offered, tip a short warning,
+//   options: mo months it runs, no weekdays to avoid (0 = Sunday), L lunch included, D dinner included, min and max days in the stop for it to be offered, tip a short warning,
 //   top a must-see, z area number (stops in the same area are put on the same day)
 // A fourth value of 1 on a stay means its meals are included.
 // later: a second base used from the given day of the stop (Tasmania)
@@ -57,7 +57,7 @@ kang:{stay:[['Mercure Kangaroo Island Lodge','American River',90],['Sea Dragon K
  ['Prospect Hill lookout',13,.75,0,'q','hike',{z:3}],['Pennington Bay',13,.75,0,'q','beach',{z:3}]]},
 road:{stay:[['YHA Apollo Bay Eco','Apollo Bay',50],['The Monty','Anglesea',120],['RACV Torquay Resort','Torquay',190]],
  eat:[['Apollo Bay Fishermen’s Co-op','fish and chips at the harbour',22],['Grand Pacific Hotel, Lorne','opposite the pier',50]],
- acts:[['Twelve Apostles and Loch Ard Gorge',8.5,8,0,'f','hike',{top:1,tip:'book a time slot ahead',fee:['2027-04-12',23]}],['Otways rainforest walk',9.5,3,0,'m','hike',{z:2,top:1}],['Surf lesson at Torquay or Anglesea',10,2,80,'m','beach',{z:1}],['Otway Fly Treetop Walk',10,2,28,'m','hike',{z:2,no:[2,3]}],
+ acts:[['Twelve Apostles and Loch Ard Gorge',8.5,8,0,'f','hike',{top:1,tip:'book a time slot ahead',fee:['2027-04-12',23]}],['The Twelve Apostles and Loch Ard Gorge',10.5,3,0,'m','hike',{max:2,top:1,tip:'leave early, it can be over 2 hours by road from your hotel, and book a time slot ahead',fee:['2027-04-12',23]}],['Otways rainforest walk',9.5,3,0,'m','hike',{z:2,top:1}],['Surf lesson at Torquay or Anglesea',10,2,80,'m','beach',{z:1}],['Otway Fly Treetop Walk',10,2,28,'m','hike',{z:2,no:[2,3]}],
  ['Cape Otway Lightstation',14,2,11,'a','culture',{z:2,tip:'tower closed for repairs, grounds open'}],['Koalas at Wildlife Wonders',14.5,1.5,55,'a','wildlife',{z:2}],['Split Point Lighthouse, Aireys Inlet',14,1.5,0,'a','beach',{z:1}],['Australian National Surfing Museum, Torquay',14,1.5,15,'a','culture',{z:1}],
  ['Bells Beach',13,.75,0,'q','beach',{z:1,top:1}],['Teddy’s Lookout, Lorne',13,.75,0,'q','hike'],['Hopetoun Falls',13,1,0,'q','hike',{z:2}]]},
 melb:{stay:[['YHA Melbourne Central','city centre',55],['Hotel Lindrum','Flinders Street',130],['The Langham','Southbank, by the Yarra',230]],
@@ -123,6 +123,7 @@ const DAY={
 'Coral Bay turtles and manta rays':[[8,'Coral Bay','board the boat'],[9,'Reef snorkel','coral gardens'],[10.75,'Swim with manta rays','with a guide'],[12.25,'Lunch','included'],[13,'Turtle spotting','inside the reef']],
 'Cellar door tour with lunch':[[10.5,'First cellar door, Wilyabrup','cabernet and chardonnay'],[12,'Lunch among the vines','included'],[13.5,'Second cellar door','a smaller family winery'],[14.5,'Chocolate, cheese or olive oil tasting','local producers'],[15.25,'Yallingup Beach','sea air before heading back']],
 'Remarkable Rocks and Admirals Arch':[[10.25,'Flinders Chase visitor centre','park pass and maps'],[11,'Remarkable Rocks','granite shapes above the sea'],[12.25,'Admirals Arch','fur seals under the rock arch'],[13,'Cape du Couedic Lighthouse','next to the arch'],[14,'Weirs Cove lookout','old jetty ruins']],
+'The Twelve Apostles and Loch Ard Gorge':[[10.75,'Twelve Apostles','new visitor centre and the main lookouts'],[12.25,'Loch Ard Gorge','cliff lookouts and a shipwreck story, the beach may be closed']],
 'Twelve Apostles and Loch Ard Gorge':[[10.5,'Gibson Steps','walk down to the beach if open'],[11.25,'Twelve Apostles','new visitor centre and the main lookouts'],[12.75,'Loch Ard Gorge','cliff lookouts and a shipwreck story, the beach may be closed'],[13.75,'London Bridge','a natural arch that lost half its span'],[14.25,'The Grotto','a sea-carved archway']],
 'MONA by ferry':[[9.5,'Ferry up the River Derwent','about 25 minutes'],[10,'Start on the lowest floor','cut deep into the sandstone'],[12.25,'Lawns and outdoor art','look back at the river'],[13,'More galleries','new exhibitions change through the year']],
 'Port Arthur Historic Site':[[10.25,'Free guide talk','convict history in 15 minutes'],[11,'Penitentiary and Separate Prison','the main ruins'],[12.25,'Harbour cruise','20 minutes, included, one leaves about 12:20 pm'],[13.5,'Government gardens and church','quiet end of the site'],[14.5,'Tasman Arch and Devils Kitchen','sea cliffs on the way back']],

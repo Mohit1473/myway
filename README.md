@@ -20,7 +20,7 @@ The planner is seven short pages, one question at a time, with the price per per
 in view:
 
 1. **Trip.** Who's going, where from, where to (or let MyWay choose), when and for how long
-   (3 to 28 days).
+   (2 to 28 days).
 2. **Style.** Pace, comfort level and budget.
 3. **Interests.** Beaches, wildlife, hiking, food, culture or snow.
 4. **Route.** MyWay picks from twelve places across Australia by season, interests,

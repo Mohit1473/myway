@@ -56,13 +56,15 @@ stop. The code is at the end of `public/app.js`, under "pages".
 
 1. **Choosing places.** The visitor's destination comes first, if they picked one. Other
    places score points for matching interests, good months and being close to the route so
-   far. Places are then ordered by shortest distance.
+   far. Trips of 2 or 3 days lean towards places near home. Places are then ordered by
+   shortest distance.
 2. **Filling days.** Each day has a morning, afternoon and evening. Activities score
    points for being a must-see, for being near the rest of that day's plan, and for
    matching your interests. Two full-day trips in a row are avoided when another must-see
    fits.
 3. **Pricing.** Stay, food, activities and transport are added up for each stop and
-   rounded to the nearest $50.
+   rounded to the nearest $50. The budget slider starts at the cheapest trip for the chosen
+   days and style. It follows the plan's price until the visitor moves it.
 
 ## How the database is connected
 

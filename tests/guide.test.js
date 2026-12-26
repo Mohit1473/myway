@@ -21,8 +21,8 @@ test('hotels have a rating from 3 to 5 stars and a price', () => {
 test('activities have a sensible time, length and price', () => {
 	for (const a of acts) assert.ok(a[1] >= 4 && a[2] > 0 && a[1] + a[2] <= 24 && a[3] >= 0 && 'maqfe'.includes(a[4]), a[0]);
 });
-test('every full-day trip is broken into stops, in time order', () => {
-	const full = acts.filter((a) => a[4] === 'f');
+test('every full-day or weekend trip is broken into stops, in time order', () => {
+	const full = acts.filter((a) => a[4] === 'f' || a[6]?.max);
 	assert.deepEqual(full.map((a) => a[0]).sort(), Object.keys(DAY).sort());
 	for (const a of full)
 		for (let month = 1; month <= 12; month++) {
