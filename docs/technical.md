@@ -63,8 +63,9 @@ stop. The code is at the end of `public/app.js`, under "pages".
    matching your interests. Two full-day trips in a row are avoided when another must-see
    fits.
 3. **Pricing.** Stay, food, activities and transport are added up for each stop and
-   rounded to the nearest $50. The budget slider starts at the cheapest trip for the chosen
-   days and style. It follows the plan's price until the visitor moves it.
+   rounded to the nearest $50. The budget slider covers all three styles for the
+   chosen days, and sits on the plan's price until the visitor moves it. Moved below what
+   the chosen style costs, the plan steps down to a style that fits.
 
 ## How the database is connected
 
