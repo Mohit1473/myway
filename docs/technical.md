@@ -36,13 +36,14 @@ pip install -r requirements.txt
 | `public/app.js` | The trip planner and everything you can click |
 | `public/guide.js` | Places, activities, prices, hotels and day trips. Edit this to update prices |
 | `public/weather.js` | Gets and words the daily forecast |
+| `public/dates.js` | Works with dates, and moves a trip whose start date has passed |
 | `public/pdf.js`, `public/pdf-fonts.js` | Make the PDF in the visitor's browser |
 | `server/main.py` | The server: sends the pages, saves messages and trips |
 | `server/database.py` | The database connection |
 | `server/tables.sql` | The database tables |
 | `server/checks.py` | Checks everything visitors send |
 | `server/mail.py` | Emails you a copy of each contact message |
-| `tests/` | Tests for the guide, the weather and the server |
+| `tests/` | Tests for the guide, the weather, the dates and the server |
 | `render.yaml` | Tells Render how to run the site |
 
 ## Pages

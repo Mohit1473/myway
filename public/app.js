@@ -1,7 +1,7 @@
 // MyWay page and trip planner. Data comes from guide.js; the PDF is made by pdf.js.
 {
 const $=i=>document.getElementById(i),A=(s,r=document)=>[...r.querySelectorAll(s)],rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(29);
-const MN=['January','February','March','April','May','June','July','August','September','October','November','December'],now=new Date().getMonth()+1;
+const now=new Date().getMonth()+1;
 const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
 const P=[
@@ -32,11 +32,9 @@ let S={who:'couple',pace:'easy',tier:'mid',from:'Melbourne',mon:now%12+1,nocar:f
 $('who').innerHTML=chip('who','radio',{solo:'Just me',couple:'Two of us',family:'Family',friends:'Friends'},[S.who]);$('pace').innerHTML=chip('pace','radio',{easy:'Relaxed',full:'See plenty'},[S.pace]);$('tier').innerHTML=chip('tier','radio',{low:'Budget',mid:'Comfort',top:'Luxury'},[S.tier]);$('like').innerHTML=chip('like','checkbox',L,S.like);
 $('to').innerHTML='<option value="">Anywhere, choose for me</option>'+P.map(p=>`<option value="${p.id}">${p.n}, ${p.st}</option>`).join('');
 $('from').innerHTML=Object.keys(CI).map(c=>`<option>${c}</option>`).join('');
-// dates
-const ymd=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-'),day=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d)},plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),today=plus(new Date(),0);
-const startIn=(m,on=0)=>{for(let y=today.getFullYear();;y++){let d=new Date(y,m-1,on||1);if(!on)while(d.getDay()!==6)d=plus(d,1);if(d>today)return d}};
-const DW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],nice=d=>`${DW[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()].slice(0,3)}`;
-if(!S.start||day(S.start)<today)S.start=ymd(startIn(S.mon));S.mon=day(S.start).getMonth()+1;$('start').min=ymd(today);
+// dates (the date helpers are in dates.js)
+const inTime=()=>{const{start,note}=upcoming(S.start);S.start=start;$('sth').textContent=note;return note};
+if(S.start)inTime();else S.start=ymd(startIn(S.mon));S.mon=day(S.start).getMonth()+1;$('start').min=ymd(today);
 const fill=()=>{for(const k of['from','start','days','bud'])$(k).value=S[k];A('#f input[name]').forEach(e=>e.checked=[].concat(S[e.name]).includes(e.value))};
 
 // planner
@@ -159,7 +157,7 @@ const b=$('ask-go');b.disabled=true;$('res').textContent='Sending';try{await pos
 const plan4=()=>({who:S.who,pace:S.pace,tier:S.tier,from:S.from,start:S.start,days:S.days,bud:S.bud,nocar:S.nocar,like:S.like,first:S.first||null,stops:T.ps.map(p=>p.id),hotel:Object.fromEntries(Object.entries(S.hotel||{}).filter(v=>v[1]))});
 $('save').onclick=async()=>{const b=$('save');b.disabled=true;$('msg').textContent='Saving';try{const{id}=await post('/trips',plan4()),u=`${location.origin}/?trip=${id}`;$('shr').hidden=false;$('shu').value=u;let c=true;try{await navigator.clipboard.writeText(u)}catch{c=false}$('msg').textContent=c?'Trip saved. The link is copied.':'Trip saved. Copy the link below.'}catch(x){$('msg').textContent=why2(x)}b.disabled=false};
 $('shu').onfocus=()=>$('shu').select();
-const openTrip=async()=>{const id=new URLSearchParams(location.search).get('trip');if(!API||!id)return;try{const r=await fetch(`${API}/trips/${encodeURIComponent(id)}`),j=await r.json();if(!r.ok)throw new Error(j.error);S={...S,...j.trip,own:true,want:j.trip.tier,to:j.trip.first||''};if(day(S.start)<today)S.start=ymd(startIn(day(S.start).getMonth()+1));S.mon=day(S.start).getMonth()+1;fill();draw();$('msg').textContent='Shared trip opened. Change anything you like.';go('plan-4')}catch(x){$('msg').textContent=why2(x);go('plan-1')}};
+const openTrip=async()=>{const id=new URLSearchParams(location.search).get('trip');if(!API||!id)return;try{const r=await fetch(`${API}/trips/${encodeURIComponent(id)}`),j=await r.json();if(!r.ok)throw new Error(j.error);S={...S,...j.trip,own:true,want:j.trip.tier,to:j.trip.first||''};const moved=inTime();S.mon=day(S.start).getMonth()+1;fill();draw();$('msg').textContent=`Shared trip opened. ${moved||'Change anything you like.'}`;go('plan-4')}catch(x){$('msg').textContent=why2(x);go('plan-1')}};
 
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 // theme switch, menu, back to top
